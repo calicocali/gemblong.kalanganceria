@@ -3685,7 +3685,7 @@ html body main img,html body main video{max-width:100%}
 html body main .w:is(*,#_#_#_#_#_){width:92%!important;margin-inline:auto!important;padding-inline:0!important}
 html body main h2:is(*,#_#_#_#_#_){font-size:clamp(1.5rem,7vw,2.1rem)!important;line-height:1.12!important;letter-spacing:-.02em!important;text-wrap:balance}
 html body main h3:is(*,#_#_#_#_#_){font-size:clamp(1rem,4.6vw,1.3rem)!important;line-height:1.25!important}
-html body main section p:is(*,#_#_#_#_#_){font-size:.86rem!important;line-height:1.6!important;text-wrap:pretty}
+html body main section p:not(.mf,.big,.gk-price,.banner-story p):is(*,#_#_#_#_#_){font-size:.94rem!important;line-height:1.65!important;text-wrap:pretty}
 html body .hero h1:is(*,#_#_#_#_#_){font-size:clamp(2rem,10vw,3rem)!important;line-height:1.05!important}
 html body .hero h1 em:is(*,#_#_#_#_#_){font-size:.5em!important;line-height:1.25!important;display:block}
 html body #banner:is(*,#_#_#_#_#_){padding:1.25rem 0!important}
@@ -3693,8 +3693,8 @@ html body #banner .banner-layout:is(*,#_#_#_#_#_){display:flex!important;flex-di
 html body #banner :is(.banner-art,.banner-story):is(*,#_#_#_#_#_){width:100%!important;max-width:100%!important;margin:0!important}
 html body #banner .banner-art img:is(*,#_#_#_#_#_){width:100%!important;height:auto!important;object-fit:contain!important}
 html body #banner .banner-story:is(*,#_#_#_#_#_){padding:1rem!important;text-align:center}
-html body #banner .banner-story h2:is(*,#_#_#_#_#_){font-size:clamp(1.3rem,6vw,1.7rem)!important;margin:.2rem 0 .5rem!important}
-html body #banner .banner-story p:is(*,#_#_#_#_#_){font-size:clamp(.76rem,3.4vw,.88rem)!important;line-height:1.5!important;margin:0 0 .5rem!important}
+html body #banner .banner-story h2:is(*,#_#_#_#_#_){font-size:clamp(1.55rem,7vw,1.95rem)!important;margin:.2rem 0 .5rem!important}
+html body #banner .banner-story p:is(*,#_#_#_#_#_){font-size:clamp(.88rem,3.8vw,.96rem)!important;line-height:1.5!important;margin:0 0 .5rem!important}
 html body #banner .banner-kicker:is(*,#_#_#_#_#_){font-size:.9rem!important}
 html body #cara .gx-st:is(*,#_#_#_#_#_){grid-template-columns:1fr 1fr;gap:10px}
 html body #cara .gx-st li:is(*,#_#_#_#_#_){padding:13px;font-size:.78rem;line-height:1.45}
@@ -3706,5 +3706,41 @@ html body dialog:is(*,#_#_#_#_#_){max-width:94vw!important;max-height:88dvh!impo
 html body :is(main .b,.gk-tabs button,.gx-j button):is(*,#_#_#_#_#_){min-height:44px}
 html body #ts:is(*,#_#_#_#_#_){backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important}
 }
-</style></body>
+</style><style id="gx-tipo">
+.gx-s,.banner-story :is(strong,.ti,.tm){background:linear-gradient(transparent 56%,#f0a93a80 56% 92%,transparent 92%)!important;padding:0 .12em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html body #manifesto:is(*,#_#_#_#_#_){text-align:center}
+html body #manifesto .mono:is(*,#_#_#_#_#_){font:italic 400 1.15rem 'Instrument Serif',serif!important;text-transform:none;letter-spacing:.02em;color:#ffc766!important}
+html body #manifesto .mf:is(*,#_#_#_#_#_){text-wrap:balance;line-height:1.04!important;margin:.5rem auto;max-width:16ch}
+html body #manifesto .mf em:is(*,#_#_#_#_#_){display:block;font-size:1.12em}
+html body #manifesto .ser:is(*,#_#_#_#_#_){max-width:30ch;margin:1rem auto 0!important;line-height:1.55!important}
+html body #filosofi .big:is(*,#_#_#_#_#_){text-wrap:pretty;line-height:1.28!important}
+html body #menu .gk-price:is(*,#_#_#_#_#_){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px}
+html body #menu .gk-price b:is(*,#_#_#_#_#_){font-size:clamp(3rem,13vw,4rem)!important;line-height:1!important;letter-spacing:-.01em!important;text-shadow:0 0 28px #f0b44166}
+html body #menu .gk-price span:is(*,#_#_#_#_#_){padding:7px 14px;border-radius:99px;border:1px solid #f3d58f80;background:#ffffff14;letter-spacing:.02em!important}
+html body #menu .gk-info:is(*,#_#_#_#_#_){text-align:center}
+html body #menu .gk-info p:is(*,#_#_#_#_#_){max-width:34ch;margin:.5rem auto!important;line-height:1.7!important}
+html body #menu .gk-info small:is(*,#_#_#_#_#_){display:inline-block;margin-top:.5rem;padding:6px 12px;border-radius:99px;border:1px dashed #f3d58f80;font-size:.78rem!important}
+html body #menu .card h3:is(*,#_#_#_#_#_){font-size:1.3rem!important;line-height:1.2!important;letter-spacing:-.02em!important}
+html body #menu .card .mono:is(*,#_#_#_#_#_){font:500 .84rem/1.55 'Plus Jakarta Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body #menu .card .pr:is(*,#_#_#_#_#_){font-size:.95rem!important;font-variant-numeric:tabular-nums;white-space:normal}
+html body #menu .card .im i:is(*,#_#_#_#_#_),html body #ring .pl span:is(*,#_#_#_#_#_),html body .hero .spin text:is(*,#_#_#_#_#_){font-family:'Instrument Serif',serif!important;font-style:italic!important;font-weight:400!important;letter-spacing:.03em!important;text-transform:none!important}
+html body #menu .card .im i:is(*,#_#_#_#_#_){font-size:1.05rem!important;padding:4px 13px}
+html body #ring .pl span:is(*,#_#_#_#_#_){font-size:.86rem!important}
+html body #cara .gx-st+p{margin:2.2rem 0 0!important;padding-bottom:.6rem}
+@media(max-width:860px){
+html body .hero:is(*,#_#_#_#_#_){padding-inline:22px!important}
+html body .hero>.w:is(*,#_#_#_#_#_){width:100%!important;padding-inline:0!important}
+html body main .hero :is(h1,p):is(*,#_#_#_#_#_){max-width:100%;text-wrap:balance}
+html body :is(#manifesto,#filosofi,#cara):is(*,#_#_#_#_#_){padding-block:3.2rem!important}
+html body :is(#manifesto,#filosofi,#cara,#menu)>.w:is(*,#_#_#_#_#_){width:100%!important;padding-inline:22px!important;box-sizing:border-box}
+html body #manifesto .mf:is(*,#_#_#_#_#_){font-size:clamp(2.6rem,12vw,3.6rem)!important}
+html body #manifesto .ser:is(*,#_#_#_#_#_){font-size:1.2rem!important}
+html body #filosofi .big:is(*,#_#_#_#_#_){font-size:clamp(1.75rem,8vw,2.3rem)!important}
+html body #filosofi .fil h3:is(*,#_#_#_#_#_){font-size:1.5rem!important}
+}
+</style><script>(()=>{const mark=(sel,list)=>{const el=document.querySelector(sel);if(!el)return;list.forEach(t=>{const w=document.createTreeWalker(el,4);let n;while(n=w.nextNode()){const i=n.data.indexOf(t);if(i<0)continue;const m=n.splitText(i);m.splitText(t.length);const s=document.createElement('span');s.className='gx-s';m.replaceWith(s);s.append(m);break}})};
+mark('#manifesto .ser',['terus berkembang']);mark('#menu .gk-info',['Keju, Green Tea, Coklat','Rp13.000','Keranjang']);
+mark('#filosofi .fil',['punya rasa yang akrab dan hangat','Ketan, kelapa, gula merah.']);
+mark('#bigp',['akarnya,','dekat','hari','ini.']);
+document.querySelectorAll('#filosofi .gx-d,#menu .gx-d').forEach(e=>e.classList.remove('gx-d'))})()</script></body>
 </html>
