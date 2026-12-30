@@ -2529,11 +2529,11 @@ const[TF,OL,HI,CF,NM,TG,BF2,TAG,STK]=[
 ["#FFFFFF","#050505","#FFFFFF","SKhes","SKtag","SKpunk","SKpunk","#111111","UNDERGROUND"]][TP],K=c.width/920,F=(f,z)=>`${z}px '${f}',cursive`;
 if(main)HIT=[];
 const say=(s,p,q,f,z,col,m=520)=>{x.save();x.font=F(f,z);x.textAlign="center";x.lineJoin="round";x.shadowColor="#000b";x.shadowBlur=14*K;x.lineWidth=Math.max(6,z*.2);x.strokeStyle=OL;x.strokeText(s,p,q,m);x.shadowColor="transparent";x.fillStyle=x.strokeStyle=col;x.lineWidth=z*.035;x.strokeText(s,p,q,m);x.fillText(s,p,q,m);x.restore()};
-const layer=(id,px,py,w,hh,fn)=>{const p=POS[id]||(POS[id]={x:0,y:0,s:1});x.save();x.translate(px+p.x,py+p.y);x.scale(p.s,p.s);fn();if(main&&SEL===id){x.setLineDash([14,10]);x.lineWidth=4;x.strokeStyle=HI;x.strokeRect(-w/2,-hh/2,w,hh)}x.restore();if(main)HIT.push([id,px+p.x,py+p.y,w*p.s/2,hh*p.s/2])};
+const G=POS.g||(POS.g={x:0,y:0,s:1}),layer=(id,px,py,w,hh,fn)=>{const X=460+G.x+(px-460)*G.s,Y=800+G.y+(py-800)*G.s;x.save();x.translate(X,Y);x.scale(G.s,G.s);fn();if(main&&SEL==="g"){x.setLineDash([14,10]);x.lineWidth=4;x.strokeStyle=HI;x.strokeRect(-w/2,-hh/2,w,hh)}x.restore();if(main)HIT.push(["g",X,Y,w*G.s/2,hh*G.s/2])};
 const tag=(s,q,z,bg,col,rot)=>{x.save();x.translate(0,q);x.rotate(rot);x.font=F(TG,z);const w=x.measureText(s).width+34;x.fillStyle=bg;x.fillRect(-w/2,-z*.8,w,z*1.25);x.fillStyle=col;x.textAlign="center";x.fillText(s,0,z*.15);x.restore()};
 const PAL=[["#fff4d6","#f2a93b","#c9560f","#7a2e12","#fff4d6","#2b170c"],["#ffffff","#f4f4f4","#bdbdbd","#000000","#ffffff","#000000"],["#fffaf0","#e9dfc8","#b9ab8c","#141414","#f4ecda","#141414"],["#4a4a4a","#171717","#000000","#000000","#ffffff","#000000"]][TP];
 layer("k",cx,[155,175,200,180][TP],480,150,()=>{x.scale(.88,.88);x.rotate(-.04);piece(x,0,0,[540,520,500,520][TP],PAL)});
-layer("r",cx,ty+258,430,450,()=>{x.scale(.76,.76);x.translate(0,-258);
+layer("r",cx,ty+258,540,450,()=>{x.scale(.76,.76);x.translate(0,-258);
 const P=PAL;
 
 {const w=[...r[0]];let z=170;x.font=F("SKdec",z);z*=Math.min(1,490/(x.measureText(r[0]).width+z*.09*(w.length-1)));x.font=F("SKdec",z);x.textAlign="center";x.lineJoin="round";
@@ -2552,17 +2552,16 @@ rr(-252,252,516,252,20);x.fillStyle=OL;x.fill();rr(-260,244,516,252,20);x.fillSt
 rr(-251,253,498,234,13);x.strokeStyle="#ffffff40";x.lineWidth=1.5;x.stroke();
 stat().forEach((v,i)=>{const y=268+i*34;t(DIM[i],-232,y+22,"27px "+BB,"#fff",140,"left");rr(-82,y+6,246,14,7);x.fillStyle="#ffffff26";x.fill();rr(-82,y+6,Math.max(14,246*v/100),14,7);x.fillStyle=HI;x.fill();t(v+"%",230,y+22,"28px "+BB,HI,62,"right")});
 x.setLineDash([8,7]);x.beginPath();x.moveTo(-232,411);x.lineTo(228,411);x.strokeStyle="#ffffff55";x.lineWidth=2;x.stroke();x.setLineDash([]);
-[r[7],r[8]].forEach((v,i)=>{const[band,lagu]=v.split(" — "),y=443+i*34;t("▶",-232,y-1,"15px "+OS,HI,20,"left");x.font="600 24px "+OS;const w=Math.min(x.measureText(band).width,210);t(band,-206,y,"600 24px "+OS,"#fff",210,"left");t(lagu,-206+w+12,y,"400 24px "+OS,HI,422-w,"left")})}});
-if($("#kk").value.trim()){const nm="@ "+$("#kk").value.trim(),NF="32px 'SKtag','GK Wet',cursive";x.save();x.font=NF;const nw=Math.min(270,x.measureText(nm).width);x.restore();
-layer("n",cx+132,ty+237,nw+40,58,()=>{x.rotate(-.09);x.lineJoin="round";x.font=NF;x.textAlign="center";
+[r[7],r[8]].forEach((v,i)=>{const[band,lagu]=v.split(" — "),y=443+i*34;t("▶",-232,y-1,"15px "+OS,HI,20,"left");x.font="600 24px "+OS;const w=Math.min(x.measureText(band).width,210);t(band,-206,y,"600 24px "+OS,"#fff",210,"left");t(lagu,-206+w+12,y,"400 24px "+OS,HI,422-w,"left")})}
+{const who=$("#kk").value.trim();if(who){const nm="@ "+who,NF="32px 'SKtag','GK Wet',cursive";x.save();x.font=NF;const nw=Math.min(270,x.measureText(nm).width);x.translate(Math.min(300,352-nw/1.52),244);x.scale(1/.76,1/.76);x.rotate(-.09);x.lineJoin="round";x.font=NF;x.textAlign="center";
 x.fillStyle=x.strokeStyle=PAL[2];x.lineWidth=11;x.strokeText(nm,4,15,270);x.fillText(nm,4,15,270);
 x.strokeStyle="#0b0705";x.lineWidth=9;x.strokeText(nm,0,11,270);x.fillStyle=x.strokeStyle="#fff8ea";x.lineWidth=.9;x.fillText(nm,0,11,270);x.strokeText(nm,0,11,270);
 x.lineCap="round";x.beginPath();x.moveTo(-nw/2,22);x.quadraticCurveTo(0,14,nw/2+8,19);x.strokeStyle="#0b0705";x.lineWidth=8;x.stroke();x.strokeStyle=HI;x.lineWidth=3.5;x.stroke();
-x.fillStyle=HI;[[-nw/2-14,-6,3.5],[-nw/2-8,9,2],[nw/2+14,-12,3],[nw/2+22,2,2]].forEach(([p,q,r])=>{x.beginPath();x.arc(p,q,r,0,7);x.fill()})})}
+x.fillStyle=HI;[[-nw/2-14,-6,3.5],[-nw/2-8,9,2],[nw/2+14,-12,3],[nw/2+22,2,2]].forEach(([p,q,r])=>{x.beginPath();x.arc(p,q,r,0,7);x.fill()});x.restore()}}});
 layer("t",460,1525,800,100,()=>{x.rotate(-.02);say("we’re KALCER in our own way",0,-4,"SKdec",56,TF,740);say("@gemblongkalcer_",0,40,BF2,25,HI,500)});
 if(main){const m=$("#qz .mb");if(m){m.className="mb t"+TP;}story=null;clearTimeout(gambar.t);gambar.t=setTimeout(()=>{const hd=document.createElement("canvas");hd.width=2160;hd.height=3840;gambar(hd);hd.toBlob(q=>story=q&&new File([q],"skena-kalcer-HD.jpg",{type:"image/jpeg"}),"image/jpeg",.95)},500)}}
 function unduh(){const a=document.createElement("a");a.href=URL.createObjectURL(story);a.download=story.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Foto disimpan. Tinggal upload ke Story.")}
-$("#qz").addEventListener("input",e=>{if(e.target.id==="kz"){Z=+e.target.value;gambar()}if(e.target.id==="kk")gambar();if(e.target.id==="ks"){const p=POS[SEL||"r"];if(p){p.s=+e.target.value;gambar()}}});
+$("#qz").addEventListener("input",e=>{if(e.target.id==="kz"){Z=+e.target.value;gambar()}if(e.target.id==="kk")gambar();if(e.target.id==="ks"){const p=POS[SEL||"g"];if(p){p.s=+e.target.value;gambar()}}});
 $("#qz").addEventListener("change",async e=>{if(e.target.id!=="kf"||!e.target.files[0])return;try{foto=await createImageBitmap(e.target.files[0]);Z=1;OX=OY=0;gambar()}catch(_){toast("Foto nggak bisa dibuka, coba foto lain.")}});
 $("#qz").onclick=e=>{const b=e.target.closest("button");if(!b)return;const{o,a,t,c}=b.dataset;
  if(o!==undefined){const q=$("#qz");if(q.dataset.busy)return;q.dataset.busy=1;b.classList.add("pick");return setTimeout(()=>{ans.push(+o);qi++;qz()},260)}
@@ -3746,9 +3745,10 @@ const kunci=()=>{const x=fm.value==='antar';if(b.disabled===x)return;b.disabled=
 fm.addEventListener('change',kunci);q('#co').addEventListener('click',kunci);kunci();
 /* kode pesanan */
 const dua=n=>String(n).padStart(2,'0'),waktu=()=>{const t=new Date;return`GK-${dua(t.getDate())}${dua(t.getMonth()+1)}-${dua(t.getHours())}${dua(t.getMinutes())}${dua(t.getSeconds())}`};
+const keWA=p=>{const u='phone='+C.wa+'&text='+encodeURIComponent(p);if(!/Android|iPhone|iPad/i.test(navigator.userAgent))return location.href='https://web.whatsapp.com/send?'+u;location.href='whatsapp://send?'+u;setTimeout(()=>{if(!document.hidden&&document.hasFocus())location.href=wa(p)},2500)};
 let sibuk=false;window.kirimWA=async()=>{if(sibuk)return;sibuk=true;const d=q('#gkr'),a=d.querySelector('a'),o=window.__order;let pesan=new URL(a.href).searchParams.get('text'),kode=waktu();a.textContent='Menyiapkan kode pesanan…';
  if(window.NOMOR_URL)try{const r=await fetch(window.NOMOR_URL,{method:'POST',body:new URLSearchParams(o),signal:AbortSignal.timeout(9000)}),j=await r.json();if(j.kode)kode=j.kode}catch(_){}
- o.id=kode;pesan=pesan.replace(/^No: .*$/m,'*KODE PESANAN: '+kode+'*');window.catat?.(o);d.close();sibuk=false;a.textContent='Kirim ke WhatsApp';location.href=wa(pesan)}})();
+ o.id=kode;pesan=pesan.replace(/^No: .*$/m,'*KODE PESANAN: '+kode+'*');window.catat?.(o);d.close();sibuk=false;a.textContent='Kirim ke WhatsApp';keWA(pesan)}})();
 </script>
 <style id="gx">
 #nv span{pointer-events:none;user-select:none;cursor:default;padding:0 .1rem;font-size:.85rem}
