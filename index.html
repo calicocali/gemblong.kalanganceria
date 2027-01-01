@@ -2145,7 +2145,7 @@ setTimeout(()=>{const l=document.getElementById("ld");if(l){l.classList.add("is-
 <section id="gkmf" aria-labelledby="gkmf-h">
 <div class="mf-wrap">
  <p class="mf-tag">Manifesto Gemblong Kalcer</p>
- <div class="hd" role="heading" aria-level="2" id="gkmf-h">Belum skena kalau belum makan <em>Gemblong Kalcer.</em></div>
+ <div class="hd" role="heading" aria-level="2" id="gkmf-h"><span>Belum skena kalau belum makan</span> <em>Gemblong Kalcer.</em></div>
  <p class="mf-lead">Jajanan pasar nggak harus tinggal jadi kenangan. Ketannya tetap kenyal, manisnya tetap akrab, ceritanya kami bikin baru: <em>lumer di dalam, kalcer di luar.</em></p>
  <div class="mf-batch">
   <div><small>PO Batch 1</small><strong>150++</strong><b>terjual</b><p>Kalian yang bikin dapur pertama kami ramai. Makasih, warga kalcer!</p></div>
@@ -4248,6 +4248,12 @@ html body #gkpo#gkpo#gkpo#gkpo#gkpo .po-status{background:none;padding:0;margin:
 #gkpo#gkpo#gkpo#gkpo#gkpo .po-time div{padding:.8rem 0 .7rem;border-radius:18px;border:1px solid #f6c46b59;background:#ffffff0d}
 #gkpo#gkpo#gkpo#gkpo#gkpo .po-time b{display:block;font:400 clamp(2.2rem,9vw,3.2rem)/1 'Instrument Serif',serif!important;font-variant-numeric:tabular-nums;color:#f6c46b}
 #gkpo#gkpo#gkpo#gkpo#gkpo .po-time small{display:block;margin-top:.25rem;font:500 .75rem 'Plus Jakarta Sans',sans-serif!important;opacity:.75}
+
+html body #gkmf#gkmf#gkmf#gkmf#gkmf .hd{max-width:none;margin:.9rem auto 1.2rem!important;font-size:clamp(1.15rem,5.8vw,2.75rem)!important;line-height:1.1!important}
+#gkmf#gkmf#gkmf#gkmf#gkmf .hd span{display:block;white-space:nowrap;font-family:'Instrument Serif',Georgia,serif!important}
+html body #gkmf#gkmf#gkmf#gkmf#gkmf .hd em{font-size:1.55em;line-height:1.05;white-space:nowrap;padding-right:.06em}
+#gkmf#gkmf#gkmf#gkmf#gkmf .hd::after{content:"";display:block;width:64px;height:2px;margin:1rem auto 0;background:#f57c00;border-radius:2px}
+html body #gkmf#gkmf#gkmf#gkmf#gkmf{padding-block:clamp(2.5rem,5vw,4rem)!important}
 </style><script>(()=>{const a=Date.parse('2027-01-02T00:00:00+07:00'),z=Date.parse('2027-01-05T00:00:00+07:00'),q=k=>document.querySelector('[data-po="'+k+'"]');
 let t;function tick(){const n=Date.now();if(n>=z){clearInterval(t);q('status').textContent='PO Batch 2 sudah ditutup';q('time').hidden=true;q('mf').textContent='Sudah ditutup, makasih!';const o=q('order');o.textContent='Pantau batch berikutnya';o.href='https://instagram.com/gemblongkalcer_';return}
 q('status').textContent=n<a?'PO Batch 2 dibuka dalam':'PO Batch 2 ditutup dalam';const r=Math.floor(((n<a?a:z)-n)/1000),v={d:r/86400,h:r/3600%24,m:r/60%60,s:r%60};
