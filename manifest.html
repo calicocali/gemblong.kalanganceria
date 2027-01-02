@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Manifest Kalcer 2027 | Gemblong Kalcer</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -26,14 +26,26 @@ input,textarea{width:100%;padding:.8rem .9rem;border-radius:12px;border:1px soli
 dialog{width:min(520px,92vw);border:0;border-radius:20px;background:var(--cream);color:var(--ink);padding:1.4rem;overflow-wrap:anywhere}dialog::backdrop{background:#000b}dialog p{white-space:pre-line}
 section[hidden]{display:none}footer{text-align:center;padding:2.5rem 0;font:italic 1.1rem 'Instrument Serif',serif;opacity:.8}
 :focus-visible{outline:3px solid var(--car);outline-offset:3px}
-</style></head><body><div class="w">
+body{background:linear-gradient(165deg,#1c0b26 0%,#3d1430 30%,#8a2f2a 65%,#d9822b 100%) fixed}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.w{position:relative;z-index:1;padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+nav{padding-top:calc(1rem + env(safe-area-inset-top,0px))}
+.hero h1{text-shadow:0 0 30px #1c0b26}.hero h1 em{background:linear-gradient(90deg,#ffe29a,#ff8a5c,#ffe29a) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:kilau 4s linear infinite}
+@keyframes kilau{to{background-position:200%}}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.tiket{background:linear-gradient(150deg,#fff6e3,#ffd9a8);box-shadow:0 18px 30px -18px #000;rotate:-.8deg}.tiket:nth-child(even){background:linear-gradient(150deg,#ffe4e0,#f6c1cf);rotate:.8deg}
+.sobek::before,.sobek::after{background:#6d2530}
+.ide{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}.ide button{border:1px dashed #ffd58a;background:#1c0b2699;color:var(--cream);border-radius:99px;padding:.55rem .9rem;font:500 .8rem 'Plus Jakarta Sans',sans-serif}
+@media(max-width:560px){nav{justify-content:center;font-size:.8rem}nav b{width:100%;margin:0;text-align:center}.hero{padding:2.2rem 0 1.5rem}.hero .btn,form .btn{display:block;width:100%;margin:.5rem 0}}
+@media(prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
+</style></head><body><canvas id="fx" aria-hidden="true"></canvas><div class="w">
 <nav><b>Gemblong Kalcer</b><a href="index.html">Beranda</a><a href="#tulis">Tulis manifest</a><a href="#semua">Semua manifest</a></nav>
 <section id="v-beranda"><div class="hero"><div id="tgl"></div><h1>Manifest <em>Kalcer 2027.</em></h1>
 <p>Tulis yang mau kamu wujudkan tahun ini. Sirkel boleh ganti, manifest jalan terus.</p>
 <a class="btn solid" href="#tulis">Tulis manifestmu</a><a class="btn" href="#semua">Baca semua</a></div>
 <h2>Baru masuk antrean</h2><div class="grid" id="baru"></div></section>
 <section id="v-tulis" hidden><h2 style="text-align:center">Manifestin sekarang</h2>
-<form id="f"><input name="untuk" maxlength="30" placeholder="Untuk siapa?" required><input name="dari" maxlength="30" placeholder="Dari siapa?" required><textarea name="pesan" maxlength="400" rows="5" placeholder="Di 2027 aku bakal…" required></textarea><input name="web" class="hp" tabindex="-1" autocomplete="off"><button class="btn solid">Kirim manifest</button><small id="st" role="status">Bisa dibaca semua pengunjung, jadi jangan tulis data pribadi.</small></form></section>
+<form id="f"><div class="ide"><button type="button">Skripsiku kelar dan aku wisuda</button><button type="button">Dapat kerja yang aku mau</button><button type="button">Usahaku laris terus</button><button type="button">Keluargaku sehat dan bahagia</button></div><input name="untuk" maxlength="30" placeholder="Untuk siapa?" required><input name="dari" maxlength="30" placeholder="Dari siapa?" required><textarea name="pesan" maxlength="400" rows="5" placeholder="Di 2027 aku bakal…" required></textarea><input name="web" class="hp" tabindex="-1" autocomplete="off"><button class="btn solid">Kirim manifest</button><small id="st" role="status">Bisa dibaca semua pengunjung, jadi jangan tulis data pribadi.</small></form></section>
 <section id="v-semua" hidden><h2>Semua manifest</h2><div class="grid" id="semua"></div><div class="hal"><button class="btn" id="prev">Sebelumnya</button><span id="no"></span><button class="btn" id="next">Berikutnya</button></div></section>
 <footer>Tahun baru, manifest baru. Gemblongnya tetap kalcer.</footer></div>
 <dialog id="d"><h2 id="du"></h2><p id="dp"></p><small id="dd"></small><form method="dialog"><button class="btn solid">Tutup</button></form></dialog>
@@ -51,9 +63,35 @@ function rute(){const h=location.hash.slice(1),v=['tulis','semua'].includes(h)?h
 q('#prev').onclick=()=>{hal--;render()};q('#next').onclick=()=>{hal++;render()};
 q('#f').onsubmit=async e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f)),s=q('#st'),b=f.querySelector('button');if(o.web)return;b.disabled=true;s.textContent='Mengirim…';
 let r;try{r=await fetch('/api/dinding',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,t:'harapan'})})}catch(_){}
-if(r&&r.ok){f.reset();hal=0;await muat();s.textContent='Manifestmu sudah tayang.';location.hash='semua'}
+if(r&&r.ok){f.reset();hal=0;await muat();s.textContent='Manifestmu sudah tayang.';pesta();location.hash='semua'}
 else if(r&&(r.status===429||r.status===400))s.textContent=r.status===429?'Terlalu cepat, coba lagi sebentar.':'Isiannya belum lengkap.';
 else try{localStorage.setItem(K,JSON.stringify([{...o,waktu:Date.now()},...lokal()].slice(0,50)));f.reset();await muat();s.textContent='Baru tersimpan di perangkat ini. Penyimpanan bersama belum tersambung.'}catch(_){s.textContent='Gagal menyimpan. Coba lagi nanti.'}
 b.disabled=false};
 q('#tgl').textContent=tanggal();addEventListener('hashchange',rute);rute();muat();
+
+document.querySelectorAll('.ide button').forEach(b=>b.onclick=()=>q('[name=pesan]').value=b.textContent);
+setInterval(()=>{if(!document.hidden)muat()},20000);
+// kembang api
+const cv=q('#fx'),g=cv.getContext('2d'),W=()=>innerWidth,H=()=>innerHeight,R=Math.random;
+function ukur(){const d=Math.min(devicePixelRatio||1,1.5);cv.width=W()*d;cv.height=H()*d;g.setTransform(d,0,0,d,0,0)}ukur();addEventListener('resize',ukur);
+let roket=[],api=[],next=0,last=0;
+const tembak=(x=W()*(.12+R()*.76),y=H()*(.1+R()*.4))=>roket.push({x,y:H(),ty:y,h:R()*360});
+const pesta=()=>{for(let i=0;i<8;i++)setTimeout(tembak,i*180)};
+function ledak(r){const n=W()<600?55:90,h=r.h;for(let i=0;i<n;i++){const a=i/n*6.283,v=(i%3?1:.55)*(2.5+R()*2.5);api.push({x:r.x,y:r.ty,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h:i%4?h:45})}dor()}
+function gambar(t){const k=Math.min((t-last)/16.7||1,3);last=t;
+g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,0,W(),H());g.globalCompositeOperation='lighter';
+if(t>next){tembak();if(R()<.4)tembak();next=t+(matchMedia('(prefers-reduced-motion:reduce)').matches?3500:550+R()*600)}
+roket=roket.filter(r=>{r.y-=11*k;g.fillStyle='#ffe9b0';g.fillRect(r.x,r.y,2.5,10);if(r.y>r.ty)return true;ledak(r);return false});
+api=api.filter(p=>{p.x+=p.vx*k;p.y+=p.vy*k;p.vx*=.97**k;p.vy=p.vy*.97**k+.05*k;p.l-=.015*k;if(p.l<=0)return false;g.fillStyle=`hsla(${p.h},100%,${55+p.l*25}%,${p.l})`;g.beginPath();g.arc(p.x,p.y,1+p.l*1.4,0,7);g.fill();return true});
+requestAnimationFrame(gambar)}requestAnimationFrame(gambar);
+addEventListener('click',e=>{if(!e.target.closest('a,button,input,textarea,dialog,article'))tembak(e.clientX,e.clientY)});
+// musik asli buatan sendiri + bunyi petasan (Web Audio)
+const AC=window.AudioContext||window.webkitAudioContext,ac=AC&&new AC();let nada=0,waktu=0;
+function bunyi(f,t,d,v,tipe){const o=ac.createOscillator(),a=ac.createGain();o.type=tipe;o.frequency.value=f;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}
+function dor(){if(!ac||ac.state!=='running')return;const n=ac.sampleRate*.5,b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(R()*2-1)*(1-i/n)**4;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900+R()*900;a.gain.value=.22;s.connect(f).connect(a).connect(ac.destination);s.start()}
+const LAGU=[72,76,79,84,81,79,76,79,69,72,76,81,79,76,72,76,65,69,72,77,76,72,69,72,67,71,74,79,83,79,74,71],BAS=[48,45,41,43],hz=n=>440*2**((n-69)/12);
+if(ac){setInterval(()=>{if(ac.state!=='running')return;if(waktu<ac.currentTime)waktu=ac.currentTime+.05;while(waktu<ac.currentTime+.3){const i=nada%32;bunyi(hz(LAGU[i]),waktu,.7,.09,'triangle');if(i%8===0)bunyi(hz(BAS[i/8]),waktu,2,.12,'sine');nada++;waktu+=.26}},100);
+const main=()=>{if(ac.state!=='running')ac.resume().catch(()=>{})};main();
+['pointerdown','pointerup','touchend','click','keydown'].forEach(n=>addEventListener(n,main,true));
+document.addEventListener('visibilitychange',()=>{document.hidden?ac.suspend():main()});addEventListener('pageshow',main)}
 </script></body></html>
