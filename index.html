@@ -2099,9 +2099,9 @@ setTimeout(()=>{const l=document.getElementById("ld");if(l){l.classList.add("is-
 <div id="ld" aria-label="Memuat Gemblong Kalcer"><div class="gk"><img src="img/logo-gk.png" alt="Logo Gemblong Kalcer" width="605" height="700"><span>Sebentar ya, lagi disiapin…</span><i><u></u></i><b id="ldn" aria-hidden="true">0</b></div></div><div id="cur"></div>
 <div id="pg"></div>
 <header><div class="w"><a class="logo" href="#top" aria-label="Gemblong Kalcer, ke atas"><img src="img/logo-gk.png" alt="Gemblong Kalcer" width="605" height="700"></a>
-<nav id="nv"><span>Menu</span><span>Intip Dapur</span><span>Semesta</span><span>Cerita</span><span>Lokasi</span><button class="nav-ai" id="navAI" type="button">Kalcer AI <span aria-hidden="true">↗</span></button></nav>
+<nav id="nv"><a href="#menu">Menu</a><a href="#galeri">Intip Dapur</a><a href="#gkmf">Cerita</a><a href="#lokasi">Lokasi</a><a href="manifest.html">Manifest</a><button class="nav-ai" id="navAI" type="button">Kalcer AI <span aria-hidden="true">↗</span></button></nav>
 <button class="b sm" id="cb" aria-label="Buka keranjang" aria-label="Buka keranjang" title="Keranjang"><svg class="bag" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.6 10.2a2 2 0 0 1-2 1.8H6.600a2 2 0 0 1-2-1.8z"/><path d="M8 9l3-6M16 9l-3-6M9 13v4M15 13v4M12 13v4"/></svg><b id="cn">0</b></button><button class="b sm k" id="bg" aria-label="Buka peta situs">Peta ☰</button></div></header>
-<div id="ov" role="dialog" aria-label="Peta situs"><button class="b sm r" id="ovx" style="position:fixed;top:12px;right:5%">Tutup ✕</button><p class="hand" style="color:var(--lime);margin-bottom:1rem">peta semesta kalcer</p><a class="l" href="#menu" style="--i:0">Menu<small>katalog gemblong</small></a><a class="l" href="#galeri" style="--i:1">Intip Dapur<small>floating gallery</small></a><a class="l" href="#tes" style="--i:4">Tes Skena<small>anak gemblong mana?</small></a><a class="l" href="#filosofi" style="--i:5">Filosofi<small>kenapa Kalcer</small></a><a class="l" href="#cara" style="--i:6">Cara Pesan<small>4 langkah</small></a><a class="l" href="#lokasi" style="--i:7">Lokasi & Jam<small>10.00–16.00 WIB</small></a><a class="l" href="#faq" style="--i:8">FAQ<small>pertanyaan umum</small></a><a class="l" href="#ai" id="ovAI" style="--i:9">Kalcer AI<small>asisten Gemblong Kalcer</small></a><p class="ser" style="font-size:1.6rem;margin-top:2rem;color:var(--lime)">Belum Skena Kalau Belum Makan Gemblong Kalcer.</p><p class="mono" style="margin-top:.6rem">Kota Bogor · Setiap hari 10.00–16.00 WIB</p></div>
+<div id="ov" role="dialog" aria-label="Peta situs"><button class="b sm r" id="ovx">Tutup</button><div class="pt"><p class="pt-h">Peta semesta <em>kalcer.</em></p><a class="l" href="#menu">Menu<small>Pilih rasamu</small></a><a class="l" href="#gkpo">PO Batch 2<small>2–4 Januari</small></a><a class="l" href="#galeri">Intip Dapur<small>Foto dan video</small></a><a class="l" href="#tes">Tes Skena<small>Anak gemblong mana?</small></a><a class="l" href="manifest.html">Manifest Kalcer<small>Harapan 2027</small></a><a class="l" href="#ulasan">Feedback<small>Ulasan warga kalcer</small></a><a class="l" href="#cara">Cara Pesan<small>Empat langkah</small></a><a class="l" href="#lokasi">Lokasi & Jam<small>10.00–16.00 WIB</small></a><a class="l" href="#faq">FAQ<small>Pertanyaan umum</small></a><a class="l" href="#ai" id="ovAI">Kalcer AI<small>Tanya apa saja</small></a></div></div>
 <div class="mq" aria-hidden="true"><div id="mqt"></div></div>
 
 <main id="top">
@@ -2110,7 +2110,7 @@ setTimeout(()=>{const l=document.getElementById("ld");if(l){l.classList.add("is-
   <p class="hand">Dari dapur Bogor, dengan cerita baru.</p>
   <h1><span class="gk-line">Rasa lokal, <span class="k2">ruang baru.</span></span><em>Makanan Tradisional In The Modern Way.</em></h1>
   <p class="l">Gemblong yang akrab di lidah, hadir dengan cara menikmati yang lebih personal.</p>
-  <div class="cta"><a class="b" href="#menu">Pilih gemblongmu</a><a class="b r" href="#tes">Tes skenamu</a></div>
+  <div class="cta"><a class="b" href="#menu">Pilih gemblongmu</a><a class="b r" href="#tes">Tes skenamu</a><a class="b gk-fb" href="#ulasan">Kasih feedback</a><a class="b gk-md" href="manifest.html">Manifest Kalcer</a></div>
   <p class="mono" style="margin-top:1.2rem">Toko: <span class="on" id="st">…</span> &nbsp;10.00–16.00 WIB</p>
  </div>
  <div class="stage" id="stg"><i class="pring" aria-hidden="true"></i>
@@ -2121,18 +2121,7 @@ setTimeout(()=>{const l=document.getElementById("ld");if(l){l.classList.add("is-
  </div>
 </div></div>
 
-<section id="banner" aria-label="Cerita Gemblong Kalcer">
- <div class="w banner-layout">
-  <figure class="gf banner-art"><div class="bn"><img src="img/banner-gk.jpg" alt="Gemblong Kalcer" width="2400" height="753"></div></figure>
-  <div class="banner-story">
-   <p class="banner-kicker">OUR POINT OF VIEW · BOGOR</p>
-   <h2>Rasa yang akrab. <em>Cara yang lebih baru.</em></h2>
-   <p>Mungkin kamu pertama kenal gemblong dari pasar pagi, atau dari piring di rumah nenek: <strong>ketan yang kenyal, lapisan gula yang manis</strong>, dan <em class="ti">rasa yang susah dilupakan</em>.</p>
-   <p>Kami bawa rasa itu ke hari ini lewat <mark class="tm">cokelat, keju, dan green tea</mark>. Tiga pcs, kamu sendiri yang pilih. Sisanya? Cari tahu gaya skenamu, pasang fotomu, lalu bagikan momen kalcer versimu.</p>
-   <div class="banner-signature"><span>TRADISI</span><i></i><span>RASA</span><i></i><span>KALCER</span></div>
-  </div>
- </div>
-</section>
+<section id="banner" style="display:none!important"></section>
 
 <section id="gkpo" aria-label="Pre-order Batch 2">
 <div class="po-wrap">
@@ -2146,12 +2135,13 @@ setTimeout(()=>{const l=document.getElementById("ld");if(l){l.classList.add("is-
 <div class="mf-wrap">
  <p class="mf-tag">Manifesto Gemblong Kalcer</p>
  <div class="hd" role="heading" aria-level="2" id="gkmf-h"><span>Belum skena kalau belum makan</span> <em>Gemblong Kalcer.</em></div>
- <p class="mf-lead">Jajanan pasar nggak harus tinggal jadi kenangan. Ketannya tetap kenyal, manisnya tetap akrab, ceritanya kami bikin baru: <em>lumer di dalam, kalcer di luar.</em></p>
- <div class="mf-batch">
-  <div><small>PO Batch 1</small><strong>150++</strong><b>terjual</b><p>Kalian yang bikin dapur pertama kami ramai. Makasih, warga kalcer!</p></div>
-  <div><small>PO Batch 2</small><strong>Ramaikan!</strong><b data-po="mf">2–4 Januari 2027</b><p>Bawa temanmu, pilih rasamu. Kita bikin yang kedua lebih pecah.</p><a href="#menu" data-po="order">Langsung pesan Batch 2</a></div>
+ <p class="mf-lead">Ketannya tetap kenyal, manisnya tetap akrab, ceritanya baru: <em>lumer di dalam, kalcer di luar.</em></p>
+  <div class="mf-batch">
+   <div><small>PO Batch 1</small><strong>150++</strong><b>terjual</b><p>Makasih sudah bikin dapur pertama kami ramai!</p></div>
+   <div><small>PO Batch 2</small><strong>Ramaikan!</strong><b data-po="mf">2–4 Januari 2027</b><p>Bawa temanmu, pilih rasamu.</p></div>
+  </div>
+  <div class="mf-cta"><a href="#menu" data-po="order">Langsung pesan</a><a href="#ulasan">Kasih feedback</a><a href="manifest.html">Manifest Kalcer</a></div>
  </div>
-</div>
 </section>
 <div class="mq mq2" aria-hidden="true"><div id="mqt2"></div></div>
 <section id="menu"><div class="w">
@@ -2243,7 +2233,8 @@ setTimeout(()=>{const l=document.getElementById("ld");if(l){l.classList.add("is-
 
 
 <section id="lokasi"><div class="w loc">
- <div class="hr"><h2 class="hs">Jam <em>buka.</em></h2><p>Setiap hari, <strong>10.00 – 16.00 WIB</strong></p><p style="margin:.8rem 0"><span class="on" id="st2">…</span></p><p class="note">Pesan di luar jam buka tetap bisa dikirim, dibalas saat toko buka.</p><div class="ulasan" id="ulasan"><h3>Apa Kata <em>Teman Skena</em> Kita?</h3><article class="ul-card"><header><span class="ul-av" aria-hidden="true">J</span><div><b>Julia</b><small>Gemblong: Rasa Keju</small></div><span class="ul-star" role="img" aria-label="Bintang 5 dari 5">★★★★★</span></header><p>gemblongnya <mark class="tm">enak banget kacau</mark>, belum skena sih kalo belum nyobain gemblong kalcer, apalagi yang rasa keju. enakkkk bgttttt.</p></article><article class="ul-card"><header><span class="ul-av" aria-hidden="true">F</span><div><b>Ferdi</b><small>Gemblong: Coklat</small></div><span class="ul-star" role="img" aria-label="Bintang 5 dari 5">★★★★★</span></header><p>abis makan gemblong yang keju langsung kalcer gini haw, <strong>coklatnya nyoklat banget</strong>. gas langsung cobain juga haw!!!</p></article><article class="ul-card"><header><span class="ul-av" aria-hidden="true">D</span><div><b>Daffa</b><small>Gemblong: Rasa Keju</small></div><span class="ul-star" role="img" aria-label="Bintang 5 dari 5">★★★★★</span></header><p><mark class="tm">Enak bgt sumpah</mark>, yang mau jadi duta kampus <strong>wajib makan gemblong keju.</strong> <em class="ti">Langsung jadi kalcer</em> gw abis makan gemblong</p></article></div></div>
+ <div class="hr"><h2 class="hs">Jam <em>buka.</em></h2><p>Setiap hari, <strong>10.00 – 16.00 WIB</strong></p><p style="margin:.8rem 0"><span class="on" id="st2">…</span></p><p class="note">Pesan di luar jam buka tetap bisa dikirim, dibalas saat toko buka.</p><div class="ulasan" id="ulasan"><h3>Apa Kata <em>Teman Skena</em> Kita?</h3><article class="ul-card"><header><span class="ul-av" aria-hidden="true">J</span><div><b>Julia</b><small>Gemblong: Rasa Keju</small></div><span class="ul-star" role="img" aria-label="Bintang 5 dari 5">★★★★★</span></header><p>gemblongnya <mark class="tm">enak banget kacau</mark>, belum skena sih kalo belum nyobain gemblong kalcer, apalagi yang rasa keju. enakkkk bgttttt.</p></article><article class="ul-card"><header><span class="ul-av" aria-hidden="true">F</span><div><b>Ferdi</b><small>Gemblong: Coklat</small></div><span class="ul-star" role="img" aria-label="Bintang 5 dari 5">★★★★★</span></header><p>abis makan gemblong yang keju langsung kalcer gini haw, <strong>coklatnya nyoklat banget</strong>. gas langsung cobain juga haw!!!</p></article><article class="ul-card"><header><span class="ul-av" aria-hidden="true">D</span><div><b>Daffa</b><small>Gemblong: Rasa Keju</small></div><span class="ul-star" role="img" aria-label="Bintang 5 dari 5">★★★★★</span></header><p><mark class="tm">Enak bgt sumpah</mark>, yang mau jadi duta kampus <strong>wajib makan gemblong keju.</strong> <em class="ti">Langsung jadi kalcer</em> gw abis makan gemblong</p></article><div id="ulx"></div>
+<form id="ulf" class="gk-f"><b>Tulis feedback-mu</b><input name="dari" maxlength="30" placeholder="Nama" required><div><select name="rasa"><option>Rasa Keju</option><option>Coklat</option><option>Green Tea</option></select><select name="bintang"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div><textarea name="pesan" maxlength="300" rows="3" placeholder="Rasanya, saran, atau masukanmu" required></textarea><input name="web" class="hp" tabindex="-1" autocomplete="off"><button>Kirim ulasan</button><small role="status">Ulasan tampil untuk semua pengunjung.</small></form></div></div>
  <div class="hr map-info"><h2 class="hs">Temukan <em>kami.</em></h2><p class="hand" style="margin:-.3rem 0 .6rem">Ketuk peta untuk menggeser, lalu ambil rute lewat Google Maps.</p><p>Jl. Sholeh Iskandar No. Km. 02, RT.01/RW.010, Kedungbadak, Kec. Tanah Sareal, Kota Bogor, Jawa Barat 16162.</p><div class="gm"><div class="gm-f"><iframe class="on" title="Google Maps lokasi Gemblong Kalcer" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><iframe aria-hidden="true" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe><button class="gm-lock" type="button"><span>Ketuk untuk geser peta</span></button></div>
 <div class="gm-c"><button type="button" data-z="12">Kota</button><button type="button" data-z="15">Kawasan</button><button type="button" data-z="18" aria-pressed="true">Depan toko</button><button type="button" data-sat aria-pressed="false">Satelit</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Jl.+Sholeh+Iskandar+Km.+02+Kedungbadak+Tanah+Sareal+Bogor">Petunjuk arah</a></div></div>
 <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><a class="b sm" id="mp" target="_blank" rel="noopener">Google Maps</a><a class="b sm r" id="wl" target="_blank" rel="noopener">WhatsApp</a><a class="b sm k" id="ig" target="_blank" rel="noopener">Instagram</a><a class="b sm" id="tt" target="_blank" rel="noopener">TikTok</a><a class="b sm k" href="https://www.facebook.com/share/1GEKVKPACt/" target="_blank" rel="noopener">Facebook</a><a class="b sm k" href="https://www.threads.com/@gemblongkalcer_" target="_blank" rel="noopener">Threads</a><a class="b sm" id="em">Email</a></p></div>
@@ -2294,7 +2285,8 @@ setTimeout(()=>{const l=document.getElementById("ld");if(l){l.classList.add("is-
 <div class="qk" id="qk"></div><form id="af"><input id="ai1" maxlength="300" autocomplete="off" placeholder="Tanya menu, jam buka, cara pesan…" aria-label="Pesan"><button>Kirim</button></form></section>
 <div class="kd" id="socialOrbit" aria-label="Kontak Gemblong Kalcer">
  <button class="kd-ai" type="button" data-orbit="ai" aria-label="Buka Kalcer AI" title="Kalcer AI"><span class="kai"></span><span>Tanya AI Kalcer</span></button>
- <div class="kd-row">
+ <a class="kd-ai kd-h" href="manifest.html"><span>✦ Manifest Kalcer</span></a>
+  <div class="kd-row">
   <a class="kd-i" data-orbit="email" href="mailto:gemblongkalcer@gmail.com" aria-label="Email Gemblong Kalcer" title="Email"><span class="kd-s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="4.7" width="18.4" height="14.6" rx="2.2"/><path d="m4 6 8 6.5L20 6"/></svg></span><small class="social-label">Email</small></a>
   <a class="kd-i" data-orbit="facebook" href="https://www.facebook.com/share/1GEKVKPACt/" target="_blank" rel="noopener" aria-label="Facebook Gemblong Kalcer" title="Facebook"><span class="kd-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.4 21v-7.6H16l.4-3h-3V8.5c0-.9.3-1.500 1.6-1.500h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.400-3.9 4v2.200H7.800v3h2.600V21z"/></svg></span><small class="social-label">Facebook</small></a>
   <a class="kd-i" data-orbit="threads" href="https://www.threads.com/@gemblongkalcer_" target="_blank" rel="noopener" aria-label="Threads Gemblong Kalcer" title="Threads"><span class="kd-s"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 7.8C17.8 4.6 15.3 3 12 3c-5 0-7.800 3.5-7.800 9S7 21 12 21c4 0 7-2.300 7-5.4 0-2.600-2.400-4.400-5.800-4.400-2.300 0-3.800 1.100-3.800 2.800s1.400 2.700 3.100 2.700c2.600 0 3.800-2 3.800-4.700 0-2.600-1.700-4.400-4.200-4.400-1.500 0-2.700.7-3.400 1.800"/></svg></span><small class="social-label">Threads</small></a>
@@ -4259,5 +4251,96 @@ let t;function tick(){const n=Date.now();if(n>=z){clearInterval(t);q('status').t
 q('status').textContent=n<a?'PO Batch 2 dibuka dalam':'PO Batch 2 ditutup dalam';const r=Math.floor(((n<a?a:z)-n)/1000),v={d:r/86400,h:r/3600%24,m:r/60%60,s:r%60};
 for(const k in v)q('time').querySelector('[data-t="'+k+'"]').textContent=String(Math.floor(v[k])).padStart(2,'0')}
 t=setInterval(tick,1000);tick()})()</script>
+
+<div id="ny" hidden><div><small>Untuk warga kalcer</small><p>Happy New Year</p><strong>2027</strong><span>Tahun baru, sirkel makin manis.</span></div></div>
+
+<style id="v-2027">
+html body #gkpo#gkpo#gkpo#gkpo#gkpo#gkpo{padding:1.6rem 20px!important}
+#gkpo#gkpo#gkpo#gkpo#gkpo#gkpo .po-wrap{max-width:290px}
+#gkpo#gkpo#gkpo#gkpo#gkpo#gkpo .po-status{margin:.9rem 0 .5rem;font-size:1.1rem!important}
+#gkpo#gkpo#gkpo#gkpo#gkpo#gkpo .po-time{gap:.35rem}#gkpo#gkpo#gkpo#gkpo#gkpo#gkpo .po-time div{padding:.4rem 0;border-radius:10px}
+#gkpo#gkpo#gkpo#gkpo#gkpo#gkpo .po-time b{font-size:1.4rem!important}#gkpo#gkpo#gkpo#gkpo#gkpo#gkpo .po-time small{font-size:.62rem!important}
+html body #gkmf#gkmf#gkmf#gkmf#gkmf#gkmf{padding:2rem 18px!important}
+#gkmf#gkmf#gkmf#gkmf#gkmf#gkmf .mf-wrap{max-width:560px}
+html body #gkmf#gkmf#gkmf#gkmf#gkmf#gkmf .hd{font-size:clamp(1.1rem,5.4vw,1.9rem)!important;margin:.5rem 0 .7rem!important}
+html body #gkmf#gkmf#gkmf#gkmf#gkmf#gkmf .mf-lead{font-size:.88rem!important;line-height:1.6!important}
+#gkmf#gkmf#gkmf#gkmf#gkmf#gkmf .mf-batch{grid-template-columns:1fr 1fr;margin-top:1.1rem}
+#gkmf#gkmf#gkmf#gkmf#gkmf#gkmf .mf-batch>div{padding:.8rem .5rem}#gkmf#gkmf#gkmf#gkmf#gkmf#gkmf .mf-batch>div+div{border:0;border-left:1px solid #fbf0da40}
+#gkmf#gkmf#gkmf#gkmf#gkmf#gkmf .mf-batch strong{font-size:2.1rem!important}#gkmf#gkmf#gkmf#gkmf#gkmf#gkmf .mf-batch p{font-size:.75rem!important;margin-top:.35rem!important}
+.mf-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+html body #gkmf .mf-cta a,html body #gkmf .mf-wish button{padding:.65rem 1.1rem;border-radius:99px;border:1px solid #f6c46b;font:700 .8rem 'Plus Jakarta Sans',sans-serif;text-decoration:none;color:#f6c46b!important;background:none;cursor:pointer}
+html body #gkmf .mf-cta a:first-child{background:#f6c46b;color:#24170f!important}
+.mf-wish h3{font:italic 400 1.6rem 'Instrument Serif',serif!important;color:#f6c46b!important;margin:.6rem 0}
+#mfw{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-bottom:.8rem}
+.nota{position:relative;background:#fbf0da;color:#2a170d;padding:.9rem .8rem .7rem;border-radius:4px;text-align:left;rotate:-1deg;break-inside:avoid;margin-bottom:.8rem;box-shadow:0 10px 20px -12px #000}
+.nota:nth-child(even){rotate:1.2deg;background:#f8dfad}
+.nota::before{content:"";position:absolute;top:-7px;left:38%;width:24%;height:14px;background:#b65a3299}
+.nota *{display:block;color:#2a170d!important;-webkit-text-fill-color:#2a170d;margin:0;overflow-wrap:anywhere}
+.nota b{font:700 .72rem 'Plus Jakarta Sans',sans-serif}.nota span{font:400 1.08rem/1.35 'Instrument Serif',serif;margin:.35rem 0;white-space:pre-line}.nota small{font:500 .68rem 'Plus Jakarta Sans',sans-serif;opacity:.7}
+#mfw .nota{margin:0}#mfw .nota span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gk-f{display:grid;gap:.5rem;margin:1rem 0;text-align:left}.gk-f>div{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.gk-f :is(input,select,textarea){width:100%;box-sizing:border-box;min-width:0;padding:.65rem .75rem;border-radius:10px;border:1px solid #653b2755;background:#fffaf0;color:#2a170d;font:400 16px 'Plus Jakarta Sans',sans-serif}
+.gk-f button{padding:.75rem;border:0;border-radius:99px;background:#b65a32;color:#fff;font:700 .85rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.gk-f .hp{position:absolute;left:-9999px}.gk-f small{font:500 .74rem 'Plus Jakarta Sans',sans-serif}
+#ulf{color:#2a170d}#ulx{max-height:360px;overflow:auto}#ulx .ul-card{margin-top:.6rem}
+html body #lokasi .ulasan .ul-card:is(*,#_#_#_#_#_#_#_#_#_#_){padding:.7rem .85rem;margin-top:.6rem}
+html body #lokasi .ulasan .ul-card p:is(*,#_#_#_#_#_#_#_#_#_#_){font-size:.82rem!important;line-height:1.55!important;margin-top:.45rem!important}
+html body #lokasi .ul-card .ul-av:is(*,#_#_#_#_#_#_#_#_#_#_){width:30px;height:30px;font-size:.95rem}
+html body #lokasi .ul-card :is(b,small,.ul-star):is(*,#_#_#_#_#_#_#_#_#_#_){font-size:.76rem!important}
+#ulasan{scroll-margin-top:90px}
+#hrp{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:auto;color:#fbf0da;background:radial-gradient(90% 50% at 50% 0,#e7a83e55,transparent),#653b27}
+#hrp,#hrp *{cursor:auto!important}#hrp :is(button,select){cursor:pointer!important}
+.h-in{max-width:760px;margin:auto;padding:calc(1rem + env(safe-area-inset-top,0px)) 18px 3rem;text-align:center}
+.h-x{float:left;background:none;border:1px solid #fbf0da80;border-radius:99px;color:#fbf0da;padding:.45rem .9rem}
+#hrp h2{clear:both;padding-top:1rem;margin:0;font:italic 400 clamp(2.2rem,9vw,3.6rem)/1 'Instrument Serif',serif!important;color:#ffd08a!important}
+#hrp .h-in>p{color:#fbf0da;font:400 .9rem/1.6 'Plus Jakarta Sans',sans-serif}#hrf small{color:#fbf0da}
+#hrl{columns:2 220px;column-gap:1rem;padding-top:.6rem}
+#ny{position:fixed;inset:0;z-index:300;display:grid;place-items:center;text-align:center;background:#24170ff2;color:#fbf0da;transition:opacity .4s;overflow:hidden}
+#ny[hidden]{display:none}#ny.out{opacity:0}
+#ny small,#ny span{display:block;font:600 .85rem 'Plus Jakarta Sans',sans-serif}#ny p{margin:.5rem 0 0;font:italic 400 clamp(2.4rem,12vw,5rem)/1 'Instrument Serif',serif}
+#ny strong{display:block;font:400 clamp(5rem,28vw,11rem)/1 'Instrument Serif',serif;color:#f6c46b}
+#ny i{position:absolute;top:-12px;width:8px;height:14px;background:#e7a83e;animation:nyf 2.8s linear forwards}
+@keyframes nyf{to{translate:0 105vh;rotate:540deg}}@media(prefers-reduced-motion:reduce){#ny i{display:none}}
+</style>
+<script id="js-2027">(()=>{const q=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ny=q('#ny');setTimeout(()=>{ny.hidden=false;for(let i=0;i<24;i++){const c=el('i');c.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*.8}s;background:${['#e7a83e','#b65a32','#f4e7ce'][i%3]}`;ny.append(c)}
+const tutup=()=>{ny.classList.add('out');setTimeout(()=>ny.remove(),400)};ny.onclick=tutup;setTimeout(tutup,3200)},document.documentElement.classList.contains('ld-seen')?200:1400);
+const data={harapan:[],ulasan:[]},lokal=t=>{try{return JSON.parse(localStorage.getItem('gk-'+t))||[]}catch(_){return[]}};
+const ulas=o=>{const a=el('article','ul-card'),h=el('header'),d=el('div'),v=el('span','ul-av',(o.dari||'?')[0].toUpperCase()),st=el('span','ul-star','★'.repeat(+o.bintang||5));d.append(el('b','',o.dari),el('small','','Gemblong: '+o.rasa));h.append(v,d,st);a.append(h,el('p','',o.pesan));return a};
+const render=()=>q('#ulx').replaceChildren(...data.ulasan.map(ulas));
+const muat=async t=>{try{const r=await fetch('/api/dinding?t='+t);if(!r.ok)throw 0;data[t]=(await r.json()).items}catch(_){data[t]=lokal(t)}render()};
+muat('ulasan');
+[['#ulf','ulasan']].forEach(([id,t])=>{const f=q(id);f.addEventListener('submit',async e=>{e.preventDefault();const o=Object.fromEntries(new FormData(f)),s=f.querySelector('small'),b=f.querySelector('button');if(o.web)return;b.disabled=true;s.textContent='Mengirim…';
+let r;try{r=await fetch('/api/dinding',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,t})})}catch(_){}
+if(r&&r.ok){s.textContent='Terkirim, sekarang bisa dilihat semua pengunjung.';f.reset();await muat(t)}
+else if(r&&(r.status===429||r.status===400))s.textContent=r.status===429?'Terlalu cepat, coba lagi sebentar.':'Isiannya belum lengkap.';
+else{data[t]=[o,...lokal(t)].slice(0,50);try{localStorage.setItem('gk-'+t,JSON.stringify(data[t]));s.textContent='Baru tersimpan di HP ini. Penyimpanan bersama belum tersambung.';f.reset()}catch(_){s.textContent='Gagal menyimpan. Coba lagi nanti.'}render()}
+b.disabled=false})});
+if(location.hash==='#harapan')location.replace('manifest.html')})();</script>
+<style id="v-tombol">
+html body .hero .cta:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){display:grid!important;grid-template-columns:1fr 1fr;gap:.7rem!important;width:100%;max-width:430px}
+html body :is(.hero .cta>.b,.mf-cta a,.gk-f button):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_),html body :is(.hero .cta>.b,.mf-cta a,.gk-f button):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_) *{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-style:normal!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important;opacity:1!important}
+html body :is(.hero .cta>.b,.mf-cta a,.gk-f button):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){border:1px solid #f3d58f99!important;border-radius:999px!important;box-shadow:0 10px 24px -14px #000!important;font-size:.92rem!important;transition:translate .2s}
+html body .hero .cta>.b:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:48px;margin:0!important;padding:.6rem .8rem!important}
+html body :is(.hero .cta>.b,.mf-cta a,.gk-f button):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_):hover{translate:0 -2px}
+html body .hero .cta>.b:nth-child(1):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_),html body .hero .cta>.b:nth-child(1):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_) *{color:#2a170d!important;-webkit-text-fill-color:#2a170d!important}html body .hero .cta>.b:nth-child(1):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){background:#f4e7ce!important}
+html body .hero .cta>.b:nth-child(2):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_),html body .hero .cta>.b:nth-child(2):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_) *{color:#24170f!important;-webkit-text-fill-color:#24170f!important}html body .hero .cta>.b:nth-child(2):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){background:#e7a83e!important}
+html body .hero .cta>.gk-fb:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_),html body .hero .cta>.gk-fb:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_) *{color:#fbf0da!important;-webkit-text-fill-color:#fbf0da!important}html body .hero .cta>.gk-fb:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){background:#4a2d1d!important}
+html body .hero .cta>.gk-md:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_),html body .hero .cta>.gk-md:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_) *{color:#ffd98a!important;-webkit-text-fill-color:#ffd98a!important}html body .hero .cta>.gk-md:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){background:#4a2d1d!important}
+
+html body header:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){background:#2b1b12e6!important;backdrop-filter:blur(16px);border-bottom:1px solid #f3d58f40!important}
+html body header :is(#nv a,#navAI,#bg):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_),html body header :is(#navAI,#bg):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_) *{color:#fbf0da!important;-webkit-text-fill-color:#fbf0da!important;font:500 .86rem 'Plus Jakarta Sans',sans-serif!important;text-decoration:none;text-transform:none!important}
+html body header #nv a:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){padding:.4rem 0;border-bottom:1px solid transparent}html body header #nv a:hover:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){border-color:#e7a83e}
+html body header :is(#navAI,#bg):is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){background:#ffffff0f!important;border:1px solid #f3d58f59!important;border-radius:99px!important;box-shadow:none!important}
+html body header #cb:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){background:#e7a83e!important;color:#24170f!important;border:0!important}
+@media(max-width:860px){html body header #nv:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){display:none!important}}
+html body #ov:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){background:radial-gradient(80% 50% at 85% 0,#e7a83e40,transparent),#2b1b12!important;overflow:auto;display:block!important;padding:4.5rem 20px 2rem!important;text-align:left}
+#ov .pt{max-width:520px;margin:auto}
+html body #ov .pt-h:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){font:400 2rem/1.1 'Instrument Serif',serif!important;color:#fbf0da!important;margin:0 0 1rem}#ov .pt-h em{color:#f6c46b}
+html body #ov a.l:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){display:flex!important;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0!important;font:400 1.5rem/1.2 'Instrument Serif',serif!important;color:#fbf0da!important;-webkit-text-fill-color:#fbf0da;border-bottom:1px solid #f3d58f33!important;text-decoration:none}
+html body #ov a.l small:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){font:500 .74rem 'Plus Jakarta Sans',sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#d9b98a!important;-webkit-text-fill-color:#d9b98a;text-align:right;margin:0}
+html body #ov a.l:hover:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){color:#f6c46b!important;-webkit-text-fill-color:#f6c46b}
+html body #ov #ovx:is(*,#_#_#_#_#_#_#_#_#_#_#_#_#_#_){position:fixed;top:14px;right:16px;background:#f4e7ce!important;color:#2a170d!important;-webkit-text-fill-color:#2a170d;border:0!important;border-radius:99px!important;font:600 .82rem 'Plus Jakarta Sans',sans-serif!important}
+</style>
 </body>
 </html>

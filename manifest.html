@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manifest Kalcer 2027 | Gemblong Kalcer</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b1b12;--cream:#f4e7ce;--car:#e7a83e;--ink:#2a170d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 80% 0,#b65a3266,transparent),var(--bg);color:var(--cream);font:400 15px/1.65 'Plus Jakarta Sans',system-ui,sans-serif}
+.w{max-width:940px;margin:auto;padding:0 20px}a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center;padding:1rem 0;border-bottom:1px solid #f3d58f33;font-size:.85rem}nav b{margin-right:auto;font:italic 400 1.4rem 'Instrument Serif',serif}nav a{text-decoration:none}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1;margin:0}
+.hero{text-align:center;padding:3.5rem 0 2rem}.hero h1{font-size:clamp(3.4rem,14vw,7rem)}.hero h1 em{display:block;color:var(--car)}.hero p{max-width:44ch;margin:1.2rem auto}
+h2{font-size:2.2rem;margin:1.5rem 0 1rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;margin:.25rem;border-radius:99px;border:1px solid var(--car);background:none;color:var(--cream);font:600 .88rem 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer}
+.solid{background:var(--car);color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.tiket{display:flex;flex-direction:column;background:var(--cream);color:var(--ink);border-radius:16px;padding:1.1rem;text-align:left;overflow-wrap:anywhere}
+.tiket strong{font:italic 400 1.5rem/1.15 'Instrument Serif',serif}
+.tiket p{margin:.6rem 0;flex:1;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.sobek{position:relative;border-top:2px dashed #653b2766;margin:.4rem 0 .7rem}
+.sobek::before,.sobek::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);left:-27px}.sobek::after{left:auto;right:-27px}
+.kaki{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.76rem}
+.kaki button{border:0;background:none;color:#9a4a24;font:600 .76rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;padding:.3rem 0}
+form{max-width:520px;margin:auto;display:grid;gap:.7rem}
+input,textarea{width:100%;padding:.8rem .9rem;border-radius:12px;border:1px solid #f3d58f59;background:var(--cream);color:var(--ink);font:400 16px 'Plus Jakarta Sans',sans-serif}
+.hp{position:absolute;left:-9999px}.hal{display:flex;justify-content:center;align-items:center;gap:.6rem;margin:1.5rem 0}
+dialog{width:min(520px,92vw);border:0;border-radius:20px;background:var(--cream);color:var(--ink);padding:1.4rem;overflow-wrap:anywhere}dialog::backdrop{background:#000b}dialog p{white-space:pre-line}
+section[hidden]{display:none}footer{text-align:center;padding:2.5rem 0;font:italic 1.1rem 'Instrument Serif',serif;opacity:.8}
+:focus-visible{outline:3px solid var(--car);outline-offset:3px}
+</style></head><body><div class="w">
+<nav><b>Gemblong Kalcer</b><a href="index.html">Beranda</a><a href="#tulis">Tulis manifest</a><a href="#semua">Semua manifest</a></nav>
+<section id="v-beranda"><div class="hero"><div id="tgl"></div><h1>Manifest <em>Kalcer 2027.</em></h1>
+<p>Tulis yang mau kamu wujudkan tahun ini. Sirkel boleh ganti, manifest jalan terus.</p>
+<a class="btn solid" href="#tulis">Tulis manifestmu</a><a class="btn" href="#semua">Baca semua</a></div>
+<h2>Baru masuk antrean</h2><div class="grid" id="baru"></div></section>
+<section id="v-tulis" hidden><h2 style="text-align:center">Manifestin sekarang</h2>
+<form id="f"><input name="untuk" maxlength="30" placeholder="Untuk siapa?" required><input name="dari" maxlength="30" placeholder="Dari siapa?" required><textarea name="pesan" maxlength="400" rows="5" placeholder="Di 2027 aku bakal…" required></textarea><input name="web" class="hp" tabindex="-1" autocomplete="off"><button class="btn solid">Kirim manifest</button><small id="st" role="status">Bisa dibaca semua pengunjung, jadi jangan tulis data pribadi.</small></form></section>
+<section id="v-semua" hidden><h2>Semua manifest</h2><div class="grid" id="semua"></div><div class="hal"><button class="btn" id="prev">Sebelumnya</button><span id="no"></span><button class="btn" id="next">Berikutnya</button></div></section>
+<footer>Tahun baru, manifest baru. Gemblongnya tetap kalcer.</footer></div>
+<dialog id="d"><h2 id="du"></h2><p id="dp"></p><small id="dd"></small><form method="dialog"><button class="btn solid">Tutup</button></form></dialog>
+<script>
+const q=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let data=[],hal=0;const K='gk-harapan',lokal=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(_){return[]}};
+const tanggal=t=>new Date(t||Date.now()).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+function tiket(o){const a=el('article','tiket'),k=el('div','kaki'),b=el('button','','Baca selengkapnya');
+b.onclick=()=>{q('#du').textContent='Untuk '+o.untuk;q('#dp').textContent=o.pesan;q('#dd').textContent='Dari '+o.dari+', '+tanggal(o.waktu);q('#d').showModal()};
+k.append(el('span','','Dari '+o.dari),b);a.append(el('strong','','Untuk '+o.untuk),el('p','',o.pesan),el('div','sobek'),k);return a}
+function isi(id,list){q(id).replaceChildren(...(list.length?list.map(tiket):[el('p','','Belum ada manifest. Jadi yang pertama, yuk.')]))}
+function render(){const n=Math.max(1,Math.ceil(data.length/9));hal=Math.min(hal,n-1);isi('#baru',data.slice(0,3));isi('#semua',data.slice(hal*9,hal*9+9));q('#no').textContent=(hal+1)+' / '+n;q('#prev').disabled=!hal;q('#next').disabled=hal>=n-1}
+async function muat(){try{const r=await fetch('/api/dinding?t=harapan');if(!r.ok)throw 0;data=(await r.json()).items}catch(_){data=lokal()}render()}
+function rute(){const h=location.hash.slice(1),v=['tulis','semua'].includes(h)?h:'beranda';for(const x of['beranda','tulis','semua'])q('#v-'+x).hidden=x!==v;scrollTo(0,0)}
+q('#prev').onclick=()=>{hal--;render()};q('#next').onclick=()=>{hal++;render()};
+q('#f').onsubmit=async e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f)),s=q('#st'),b=f.querySelector('button');if(o.web)return;b.disabled=true;s.textContent='Mengirim…';
+let r;try{r=await fetch('/api/dinding',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,t:'harapan'})})}catch(_){}
+if(r&&r.ok){f.reset();hal=0;await muat();s.textContent='Manifestmu sudah tayang.';location.hash='semua'}
+else if(r&&(r.status===429||r.status===400))s.textContent=r.status===429?'Terlalu cepat, coba lagi sebentar.':'Isiannya belum lengkap.';
+else try{localStorage.setItem(K,JSON.stringify([{...o,waktu:Date.now()},...lokal()].slice(0,50)));f.reset();await muat();s.textContent='Baru tersimpan di perangkat ini. Penyimpanan bersama belum tersambung.'}catch(_){s.textContent='Gagal menyimpan. Coba lagi nanti.'}
+b.disabled=false};
+q('#tgl').textContent=tanggal();addEventListener('hashchange',rute);rute();muat();
+</script></body></html>
