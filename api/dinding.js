@@ -20,7 +20,10 @@ export default async function handler(req, res) {
     }
     if (req.method !== 'POST' || b.web) return res.status(400).end();
     const item = { dari: bersih(b.dari, 30), pesan: bersih(b.pesan, 400), waktu: Date.now() };
-    if (b.t === 'harapan') item.untuk = bersih(b.untuk, 30);
+    if (b.t === 'harapan') {
+      item.untuk = bersih(b.untuk, 30);
+      if (/^[A-Za-z0-9]{22}$/.test(b.lagu || '')) { item.lagu = b.lagu; item.judul = bersih(b.judul, 90); }
+    }
     else {
       item.rasa = bersih(b.rasa, 20);
       item.bintang = Math.min(5, Math.max(1, parseInt(b.bintang, 10) || 5));
