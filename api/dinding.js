@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     if (!['harapan', 'ulasan'].includes(b.t)) return res.status(400).end();
     const key = 'gk:' + b.t;
     if (req.method === 'GET') {
-      const rows = await redis('LRANGE', key, 0, 99);
+      const rows = await redis('LRANGE', key, 0, 499);
       return res.status(200).json({ items: rows.map((x) => JSON.parse(x)) });
     }
     if (req.method !== 'POST' || b.web) return res.status(400).end();
