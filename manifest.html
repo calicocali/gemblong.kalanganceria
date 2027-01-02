@@ -92,14 +92,23 @@ iframe{width:100%;height:80px;border:0;border-radius:12px}
 .lg{display:block;margin-bottom:.4rem;font-size:.72rem;font-weight:600;color:#9a4a24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tiket.baru{outline:3px solid #ffd58a;outline-offset:3px}
 #hasil button{display:flex;align-items:center;gap:.6rem}#hasil img{width:40px;height:40px;border-radius:6px;flex:none}#hasil img[hidden]{display:none}
+/* kartu seragam */
+.grid{align-items:stretch;grid-auto-rows:1fr}.tiket,.tiket:nth-child(even){rotate:none;min-width:0;height:100%}
+.tiket strong,.tiket p{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.tiket strong{-webkit-line-clamp:2;line-height:1.15;min-height:2.3em}.tiket p{-webkit-line-clamp:3;height:4.95em;line-height:1.65}
+.sobek{margin-top:auto}.kaki{flex-wrap:nowrap}.kaki span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.kaki button{flex:none;white-space:nowrap}
+.hero #tag{max-width:none;font-size:clamp(.95rem,4.7vw,1.45rem)}#tag span{display:block;white-space:nowrap}
+#hasil{max-height:330px;overflow-y:auto}#hasil button span{min-width:0}audio{display:block;width:100%}
+@media(max-width:560px){.tiket p{height:4.65em;line-height:1.55}.kaki{flex-direction:column;align-items:flex-start}.kaki span{max-width:100%}}
+iframe.am{height:175px}
 </style></head><body><div id="langit" aria-hidden="true"><u></u></div><canvas id="fx" aria-hidden="true"></canvas><div class="w">
 <nav><b><img id="logo" src="img/logo-gk.png" alt="" width="605" height="700">Gemblong Kalcer</b><a class="balik" href="index.html#menu">Kembali ke Pesanan</a><a href="#tulis">Tulis manifest</a></nav>
 <section id="v-beranda"><div class="hero"><div id="tgl"></div><h1>Manifest <em>Kalcer 2027.</em></h1>
-<p>Satu harapan untuk tahun ini, ditulis pelan-pelan dan disimpan di sini.</p>
+<p id="tag"><span>Satu harapan untuk tahun ini,</span><span>ditulis pelan-pelan dan disimpan di sini.</span></p>
 <a class="btn solid" href="#tulis">Tulis manifestmu</a></div>
 <h2>Semua manifest</h2><input id="cari" type="search" maxlength="30" placeholder="Cari nama Manifester" aria-label="Cari nama Manifester"><button type="button" class="cl" id="cl" aria-pressed="false">♪ Yang ada lagunya</button><p id="no" role="status"></p><div class="grid" id="semua"></div></section>
 <section id="v-tulis" hidden><a class="batal" href="#">← Kembali ke beranda manifest</a><h2 style="text-align:center">Manifestin sekarang</h2>
-<form id="f"><input name="untuk" maxlength="30" placeholder="Untuk siapa?" required><input name="dari" maxlength="30" placeholder="Dari siapa?" required><textarea aria-label="Manifestmu" name="pesan" maxlength="400" rows="5" placeholder="Di 2027 aku bakal…" required></textarea><small id="sisa"></small><input name="web" class="hp" tabindex="-1" autocomplete="off"><input id="ql" type="search" maxlength="200" placeholder="Tambah lagu: cari atau tempel link Spotify" aria-label="Cari lagu Spotify"><div id="hasil" aria-live="polite"></div><div id="pemutar"></div><input type="hidden" name="lagu"><input type="hidden" name="judul"><button class="btn solid">Kirim manifest</button><small id="st" role="status">Bisa dibaca semua pengunjung, jadi jangan tulis data pribadi.</small></form></section>
+<form id="f"><input name="untuk" maxlength="30" placeholder="Untuk siapa?" required><input name="dari" maxlength="30" placeholder="Dari siapa?" required><textarea aria-label="Manifestmu" name="pesan" maxlength="400" rows="5" placeholder="Di 2027 aku bakal…" required></textarea><small id="sisa"></small><input name="web" class="hp" tabindex="-1" autocomplete="off"><input id="ql" type="search" maxlength="200" placeholder="Cari judul lagu atau penyanyi" aria-label="Cari lagu"><div id="hasil" aria-live="polite"></div><div id="pemutar"></div><input type="hidden" name="lagu"><input type="hidden" name="judul"><button class="btn solid">Kirim manifest</button><small id="st" role="status">Bisa dibaca semua pengunjung, jadi jangan tulis data pribadi.</small></form></section>
 <footer>Tahun baru, manifest baru. Gemblongnya tetap kalcer.<small>Belum skena kalo belum makan Gemblong Kalcer.</small></footer></div>
 <a class="btn solid" id="fab" href="#tulis">Tulis manifest</a>
 <dialog id="d"><h2 id="du"></h2><p id="dp"></p><div id="dl"></div><small id="dd"></small><form method="dialog"><button class="btn solid">Tutup</button></form></dialog>
@@ -107,9 +116,17 @@ iframe{width:100%;height:80px;border:0;border-radius:12px}
 const q=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let data=[],sidik,jeda=false;
 let SP;window.onSpotifyIframeApiReady=a=>SP=a;
-function putar(w,id){w.replaceChildren();if(!/^[A-Za-z0-9]{22}$/.test(id||''))return;jeda=true;ac&&ac.suspend();
+function itunes(p){return new Promise((ok,no)=>{const cb='it'+Date.now()+Math.floor(Math.random()*1e6),s=el('script'),beres=()=>{clearTimeout(t);window[cb]=()=>{};s.remove()},t=setTimeout(()=>{beres();no()},8000);
+window[cb]=d=>{beres();ok(d.results||[])};s.onerror=()=>{beres();no()};s.src='https://itunes.apple.com/'+p+'&country=ID&callback='+cb;document.head.append(s)})}
+function keSpotify(u){const a=el('a','btn solid','Buka di Spotify');a.href=u;a.target='_blank';a.rel='noopener';return a}
+function putar(w,id){w.replaceChildren();
+if(/^it\d+$/.test(id||'')){jeda=true;ac&&ac.suspend();const m=el('small','','Memuat Apple Music…');w.append(m);
+itunes('lookup?id='+id.slice(2)).then(r=>{if(!m.isConnected)return;const u=r[0]&&r[0].trackViewUrl;if(!u)throw 0;const a=el('iframe','am');a.src=u.replace('//music.apple.com','//embed.music.apple.com');a.allow='autoplay *; encrypted-media *';a.title='Pemutar Apple Music';m.replaceWith(a);const x=r[0],l=keSpotify('https://open.spotify.com/search/'+encodeURIComponent(x.trackName+' '+x.artistName));w.append(l);
+fetch('/api/lagu?'+new URLSearchParams({artist:x.artistName,track:x.trackName,album:x.collectionName||''})).then(h=>h.json()).then(d=>{if(/^[A-Za-z0-9]{22}$/.test(d.id||''))l.href='https://open.spotify.com/track/'+d.id}).catch(()=>{})}).catch(()=>m.textContent='Lagu tidak bisa diputar.');return}
+if(!/^[A-Za-z0-9]{22}$/.test(id||''))return;jeda=true;ac&&ac.suspend();
 if(SP){const x=el('div');w.append(x);SP.createController(x,{uri:'spotify:track:'+id,width:'100%',height:80},c=>c.addListener('ready',()=>c.play()))}
-else{const f=el('iframe');f.src='https://open.spotify.com/embed/track/'+id;f.allow='autoplay; encrypted-media';f.title='Pemutar Spotify';w.append(f)}}
+else{const f=el('iframe');f.src='https://open.spotify.com/embed/track/'+id;f.allow='autoplay; encrypted-media';f.title='Pemutar Spotify';w.append(f)}
+w.append(keSpotify('https://open.spotify.com/track/'+id))}
 const tanggal=t=>new Date(t||Date.now()).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
 const jam=t=>t?tanggal(t)+', '+new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB':'';
 function tiket(o){const a=el('article','tiket'),k=el('div','kaki'),b=el('button','','Baca selengkapnya');b.type='button';
@@ -186,10 +203,15 @@ function pilih(id,judul){f.lagu.value=id;f.judul.value=judul;const h=el('button'
 async function cari(){const v=ql.value.trim(),link=v.match(/(?:track\/|track:)([A-Za-z0-9]{22})/);
 if(link){let j='Lagu dari Spotify';try{j=(await(await fetch('/api/lagu?id='+link[1])).json()).judul||j}catch(_){}if(ql.value.trim()===v)pilih(link[1],j);return}
 if(v.length<2){hasil.replaceChildren();return}
-try{const r=await fetch('/api/lagu?q='+encodeURIComponent(v));if(!r.ok)throw 0;const{items}=await r.json();if(ql.value.trim()!==v)return;
-hasil.replaceChildren(...(items.length?items.map(x=>{const b=el('button'),g=el('img');b.type='button';g.src=x.gambar;g.alt='';g.hidden=!x.gambar;b.append(g,el('span','',x.judul));b.onclick=()=>pilih(x.id,x.judul);return b}):[el('span','','Lagunya tidak ketemu.')]))}
-catch(_){const a=el('a','','Cari di Spotify, salin link lagunya, lalu tempel di sini.');a.href='https://open.spotify.com/search/'+encodeURIComponent(v);a.target='_blank';a.rel='noopener';hasil.replaceChildren(el('span','','Pencarian belum aktif.'),a)}}
-ql.oninput=()=>{clearTimeout(tunda);tunda=setTimeout(cari,450)};ql.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();cari()}};
+hasil.replaceChildren(el('span','','Mencari…'));
+try{let items=simpan.get(v);
+if(!items){items=(await itunes('search?media=music&entity=song&limit=8&term='+encodeURIComponent(v))).map(x=>({id:'it'+x.trackId,gambar:x.artworkUrl60,judul:x.trackName+' - '+x.artistName,artis:x.artistName,lagu:x.trackName,album:x.collectionName||''}));
+simpan.set(v,items)}
+if(ql.value.trim()!==v)return;
+hasil.replaceChildren(...(items.length?items.map(x=>{const b=el('button'),g=el('img');b.type='button';g.src=x.gambar||'';g.alt='';g.hidden=!x.gambar;b.append(g,el('span','',x.judul));b.onclick=()=>pilih(x.id,x.judul);return b}):[el('span','','Lagunya tidak ketemu. Coba judul atau nama penyanyi lain.')]))}
+catch(_){if(ql.value.trim()!==v)return;const c=el('button','','Gagal mencari. Ketuk untuk coba lagi.');c.type='button';c.onclick=cari;hasil.replaceChildren(c)}}
+const simpan=new Map();
+ql.oninput=()=>{clearTimeout(tunda);tunda=setTimeout(cari,300)};ql.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();cari()}};
 f.addEventListener('input',hitung);f.addEventListener('reset',()=>setTimeout(()=>{kosongkan();hitung()}));hitung();
 q('#cl').onclick=e=>{const b=e.currentTarget;b.ariaPressed=String(b.ariaPressed!=='true');render()};
 q('#d').addEventListener('close',()=>{q('#dl').replaceChildren();lanjut()});
