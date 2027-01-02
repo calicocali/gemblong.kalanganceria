@@ -38,6 +38,7 @@ nav{padding-top:calc(1rem + env(safe-area-inset-top,0px))}
 .ide{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}.ide button{border:1px dashed #ffd58a;background:#1c0b2699;color:var(--cream);border-radius:99px;padding:.55rem .9rem;font:500 .8rem 'Plus Jakarta Sans',sans-serif}
 @media(max-width:560px){nav{justify-content:center;font-size:.8rem}nav b{width:100%;margin:0;text-align:center}.hero{padding:2.2rem 0 1.5rem}.hero .btn,form .btn{display:block;width:100%;margin:.5rem 0}}
 @media(prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
+.jam{font-size:.72rem;opacity:.7;margin-top:.25rem}
 </style></head><body><canvas id="fx" aria-hidden="true"></canvas><div class="w">
 <nav><b>Gemblong Kalcer</b><a href="index.html">Beranda</a><a href="#tulis">Tulis manifest</a><a href="#semua">Semua manifest</a></nav>
 <section id="v-beranda"><div class="hero"><div id="tgl"></div><h1>Manifest <em>Kalcer 2027.</em></h1>
@@ -46,24 +47,24 @@ nav{padding-top:calc(1rem + env(safe-area-inset-top,0px))}
 <h2>Baru masuk antrean</h2><div class="grid" id="baru"></div></section>
 <section id="v-tulis" hidden><h2 style="text-align:center">Manifestin sekarang</h2>
 <form id="f"><div class="ide"><button type="button">Skripsiku kelar dan aku wisuda</button><button type="button">Dapat kerja yang aku mau</button><button type="button">Usahaku laris terus</button><button type="button">Keluargaku sehat dan bahagia</button></div><input name="untuk" maxlength="30" placeholder="Untuk siapa?" required><input name="dari" maxlength="30" placeholder="Dari siapa?" required><textarea name="pesan" maxlength="400" rows="5" placeholder="Di 2027 aku bakal…" required></textarea><input name="web" class="hp" tabindex="-1" autocomplete="off"><button class="btn solid">Kirim manifest</button><small id="st" role="status">Bisa dibaca semua pengunjung, jadi jangan tulis data pribadi.</small></form></section>
-<section id="v-semua" hidden><h2>Semua manifest</h2><div class="grid" id="semua"></div><div class="hal"><button class="btn" id="prev">Sebelumnya</button><span id="no"></span><button class="btn" id="next">Berikutnya</button></div></section>
+<section id="v-semua" hidden><h2>Semua manifest</h2><div class="grid" id="semua"></div><p class="hal" id="no"></p></section>
 <footer>Tahun baru, manifest baru. Gemblongnya tetap kalcer.</footer></div>
 <dialog id="d"><h2 id="du"></h2><p id="dp"></p><small id="dd"></small><form method="dialog"><button class="btn solid">Tutup</button></form></dialog>
 <script>
 const q=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let data=[],hal=0;const K='gk-harapan',lokal=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(_){return[]}};
+let data=[],sidik;const K='gk-harapan',lokal=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(_){return[]}};
 const tanggal=t=>new Date(t||Date.now()).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const jam=t=>t?tanggal(t)+', '+new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB':'';
 function tiket(o){const a=el('article','tiket'),k=el('div','kaki'),b=el('button','','Baca selengkapnya');
-b.onclick=()=>{q('#du').textContent='Untuk '+o.untuk;q('#dp').textContent=o.pesan;q('#dd').textContent='Dari '+o.dari+', '+tanggal(o.waktu);q('#d').showModal()};
-k.append(el('span','','Dari '+o.dari),b);a.append(el('strong','','Untuk '+o.untuk),el('p','',o.pesan),el('div','sobek'),k);return a}
+b.onclick=()=>{q('#du').textContent='Untuk '+o.untuk;q('#dp').textContent=o.pesan;q('#dd').textContent='Dari '+o.dari+', '+jam(o.waktu);q('#d').showModal()};
+k.append(el('span','','Dari '+o.dari),b);a.append(el('strong','','Untuk '+o.untuk),el('small','jam',jam(o.waktu)),el('p','',o.pesan),el('div','sobek'),k);return a}
 function isi(id,list){q(id).replaceChildren(...(list.length?list.map(tiket):[el('p','','Belum ada manifest. Jadi yang pertama, yuk.')]))}
-function render(){const n=Math.max(1,Math.ceil(data.length/9));hal=Math.min(hal,n-1);isi('#baru',data.slice(0,3));isi('#semua',data.slice(hal*9,hal*9+9));q('#no').textContent=(hal+1)+' / '+n;q('#prev').disabled=!hal;q('#next').disabled=hal>=n-1}
-async function muat(){try{const r=await fetch('/api/dinding?t=harapan');if(!r.ok)throw 0;data=(await r.json()).items}catch(_){data=lokal()}render()}
+function render(){isi('#baru',data.slice(0,3));isi('#semua',data);q('#no').textContent=data.length+' manifest'}
+async function muat(){try{const r=await fetch('/api/dinding?t=harapan');if(!r.ok)throw 0;data=(await r.json()).items}catch(_){data=lokal()}const s=JSON.stringify(data);if(s!==sidik){sidik=s;render()}}
 function rute(){const h=location.hash.slice(1),v=['tulis','semua'].includes(h)?h:'beranda';for(const x of['beranda','tulis','semua'])q('#v-'+x).hidden=x!==v;scrollTo(0,0)}
-q('#prev').onclick=()=>{hal--;render()};q('#next').onclick=()=>{hal++;render()};
 q('#f').onsubmit=async e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f)),s=q('#st'),b=f.querySelector('button');if(o.web)return;b.disabled=true;s.textContent='Mengirim…';
 let r;try{r=await fetch('/api/dinding',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,t:'harapan'})})}catch(_){}
-if(r&&r.ok){f.reset();hal=0;await muat();s.textContent='Manifestmu sudah tayang.';pesta();location.hash='semua'}
+if(r&&r.ok){f.reset();await muat();s.textContent='Manifestmu sudah tayang.';pesta();location.hash='semua'}
 else if(r&&(r.status===429||r.status===400))s.textContent=r.status===429?'Terlalu cepat, coba lagi sebentar.':'Isiannya belum lengkap.';
 else try{localStorage.setItem(K,JSON.stringify([{...o,waktu:Date.now()},...lokal()].slice(0,50)));f.reset();await muat();s.textContent='Baru tersimpan di perangkat ini. Penyimpanan bersama belum tersambung.'}catch(_){s.textContent='Gagal menyimpan. Coba lagi nanti.'}
 b.disabled=false};
@@ -75,9 +76,9 @@ setInterval(()=>{if(!document.hidden)muat()},20000);
 const cv=q('#fx'),g=cv.getContext('2d'),W=()=>innerWidth,H=()=>innerHeight,R=Math.random;
 function ukur(){const d=Math.min(devicePixelRatio||1,1.5);cv.width=W()*d;cv.height=H()*d;g.setTransform(d,0,0,d,0,0)}ukur();addEventListener('resize',ukur);
 let roket=[],api=[],next=0,last=0;
-const tembak=(x=W()*(.12+R()*.76),y=H()*(.1+R()*.4))=>roket.push({x,y:H(),ty:y,h:R()*360});
+const tembak=(x=W()*(.12+R()*.76),y=H()*(.1+R()*.4))=>roket.push({x,y:H(),ty:y,h:R()*360})&&siul(x);
 const pesta=()=>{for(let i=0;i<8;i++)setTimeout(tembak,i*180)};
-function ledak(r){const n=W()<600?55:90,h=r.h;for(let i=0;i<n;i++){const a=i/n*6.283,v=(i%3?1:.55)*(2.5+R()*2.5);api.push({x:r.x,y:r.ty,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h:i%4?h:45})}dor()}
+function ledak(r){const n=W()<600?55:90,h=r.h;for(let i=0;i<n;i++){const a=i/n*6.283,v=(i%3?1:.55)*(2.5+R()*2.5);api.push({x:r.x,y:r.ty,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h:i%4?h:45})}dor(r.x)}
 function gambar(t){const k=Math.min((t-last)/16.7||1,3);last=t;
 g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,0,W(),H());g.globalCompositeOperation='lighter';
 if(t>next){tembak();if(R()<.4)tembak();next=t+(matchMedia('(prefers-reduced-motion:reduce)').matches?3500:550+R()*600)}
@@ -85,12 +86,32 @@ roket=roket.filter(r=>{r.y-=11*k;g.fillStyle='#ffe9b0';g.fillRect(r.x,r.y,2.5,10
 api=api.filter(p=>{p.x+=p.vx*k;p.y+=p.vy*k;p.vx*=.97**k;p.vy=p.vy*.97**k+.05*k;p.l-=.015*k;if(p.l<=0)return false;g.fillStyle=`hsla(${p.h},100%,${55+p.l*25}%,${p.l})`;g.beginPath();g.arc(p.x,p.y,1+p.l*1.4,0,7);g.fill();return true});
 requestAnimationFrame(gambar)}requestAnimationFrame(gambar);
 addEventListener('click',e=>{if(!e.target.closest('a,button,input,textarea,dialog,article'))tembak(e.clientX,e.clientY)});
-// musik asli buatan sendiri + bunyi petasan (Web Audio)
-const AC=window.AudioContext||window.webkitAudioContext,ac=AC&&new AC();let nada=0,waktu=0;
-function bunyi(f,t,d,v,tipe){const o=ac.createOscillator(),a=ac.createGain();o.type=tipe;o.frequency.value=f;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}
-function dor(){if(!ac||ac.state!=='running')return;const n=ac.sampleRate*.5,b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(R()*2-1)*(1-i/n)**4;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900+R()*900;a.gain.value=.22;s.connect(f).connect(a).connect(ac.destination);s.start()}
+// suasana malam tahun baru (Web Audio); rekaman di folder audio/ dipakai kalau ada
+const AC=window.AudioContext||window.webkitAudioContext,ac=AC&&new AC();let nada=0,waktu=0,master,derau,rekaman,tRenteng=2,tSorak=1,tTerompet=5;
+const hidup=()=>ac&&ac.state==='running';
+function keluar(n,pan=0){if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));n.connect(p).connect(master)}else n.connect(master)}
+function amplop(t,d,v,att=.003){const a=ac.createGain();a.gain.setValueAtTime(.001,t);a.gain.linearRampToValueAtTime(v,t+att);a.gain.exponentialRampToValueAtTime(.001,t+d);return a}
+function desis(t,d,tipe,fr,v,pan,att){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=amplop(t,d,v,att);s.buffer=derau;f.type=tipe;f.frequency.value=fr;s.connect(f).connect(a);keluar(a,pan);s.start(t,R()*Math.max(0,2-d));s.stop(t+d)}
+function bunyi(f,t,d,v,tipe,ke=f,pan=0){const o=ac.createOscillator(),a=amplop(t,d,v,.01);o.type=tipe;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(ke,t+d*.8);o.connect(a);keluar(a,pan);o.start(t);o.stop(t+d)}
+const arah=x=>x/W()*2-1;
+function siul(x){if(hidup()&&R()<.45)bunyi(600+R()*300,ac.currentTime,.75,.05,'sine',1900+R()*600,arah(x))}
+function dor(x){if(!hidup())return;const t=ac.currentTime,p=arah(x);
+if(rekaman){const s=ac.createBufferSource();s.buffer=rekaman;s.playbackRate.value=.85+R()*.3;s.connect(master);s.start();return}
+desis(t,.08,'highpass',1500,1,p);desis(t,.45,'lowpass',900,.9,p);bunyi(150,t,.7,1,'sine',32,p);
+desis(t+.25,1.5,'lowpass',420,.3,-p,.05);desis(t+.6,1.3,'lowpass',260,.15,p,.1);
+if(R()<.6)for(let i=0;i<16;i++)desis(t+.18+R(),.025,'highpass',2500+R()*3500,.1+R()*.25,p+R()-.5)}
+function renteng(){let t=ac.currentTime;const p=R()*1.6-.8;for(let i=0;i<34;i++){t+=.035+R()*.08;desis(t,.1,'bandpass',800+R()*1800,1.1,p);desis(t,.03,'highpass',3500,.6,p)}desis(t,1.4,'lowpass',500,.25,p,.05)}
+if(ac){master=ac.createDynamicsCompressor();master.connect(ac.destination);
+derau=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const c=derau.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=R()*2-1;
+const riuh=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain(),lfo=ac.createOscillator(),dl=ac.createGain();riuh.buffer=derau;riuh.loop=true;f.type='bandpass';f.frequency.value=520;f.Q.value=.6;a.gain.value=.07;lfo.frequency.value=.17;dl.gain.value=.03;lfo.connect(dl).connect(a.gain);riuh.connect(f).connect(a).connect(master);riuh.start();lfo.start();
+const ambil=(u,pakai)=>fetch(u).then(r=>r.ok?r.arrayBuffer():0).then(b=>b&&ac.decodeAudioData(b)).then(b=>b&&pakai(b)).catch(()=>{});
+ambil('audio/petasan.mp3',b=>rekaman=b);ambil('audio/ambience.mp3',b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.connect(master);s.start()});
 const LAGU=[72,76,79,84,81,79,76,79,69,72,76,81,79,76,72,76,65,69,72,77,76,72,69,72,67,71,74,79,83,79,74,71],BAS=[48,45,41,43],hz=n=>440*2**((n-69)/12);
-if(ac){setInterval(()=>{if(ac.state!=='running')return;if(waktu<ac.currentTime)waktu=ac.currentTime+.05;while(waktu<ac.currentTime+.3){const i=nada%32;bunyi(hz(LAGU[i]),waktu,.7,.09,'triangle');if(i%8===0)bunyi(hz(BAS[i/8]),waktu,2,.12,'sine');nada++;waktu+=.26}},100);
+setInterval(()=>{if(!hidup())return;const t=ac.currentTime;if(waktu<t)waktu=t+.05;
+while(waktu<t+.3){const i=nada%32;bunyi(hz(LAGU[i]),waktu,.9,.06,'triangle');bunyi(hz(LAGU[i]+12),waktu,.4,.02,'sine');if(i%8===0)bunyi(hz(BAS[i/8]),waktu,2,.09,'sine');nada++;waktu+=.26}
+if(t>tRenteng){renteng();tRenteng=t+7+R()*8}
+if(t>tSorak){desis(t,1.9,'bandpass',1100,.14,R()-.5,.7);desis(t+.1,1.6,'bandpass',1800,.07,R()-.5,.6);tSorak=t+6+R()*7}
+if(t>tTerompet){const p=R()*2-1;bunyi(390,t,.25,.07,'sawtooth',470,p);bunyi(440,t+.3,.7,.08,'sawtooth',520,p);tTerompet=t+9+R()*9}},100);
 const main=()=>{if(ac.state!=='running')ac.resume().catch(()=>{})};main();
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(n=>addEventListener(n,main,true));
 document.addEventListener('visibilitychange',()=>{document.hidden?ac.suspend():main()});addEventListener('pageshow',main)}
